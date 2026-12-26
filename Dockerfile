@@ -140,16 +140,18 @@ USER vitasdk
 #
 # The catalogue is not installable as a whole, and that is why the hand-kept
 # list in vdpm existed -- it was never a stale list, it was a conflict-free
-# selection. Two pairs cannot coexist, for two different reasons:
+# selection. Three pairs cannot coexist, for three different reasons:
 #
 #   vita-rss-libdl / vita-libdl   declare the conflict, so pacman refuses
 #   curl / curl-mbedtls           declare nothing and collide file by file
+#   sdl2 / sdl2_vitagl            sdl2_vitagl also provides sdl2, so pacman
+#                                 drops sdl2 and installs the vitaGL build
 #
 # Which of each pair a fresh SDK gets is a property of the catalogue, not of
-# this image. These two exclusions keep what the community image has always
+# this image. These exclusions keep what the community image has always
 # installed, and they belong in the recipes as a package group: the day there
 # is one, this argument disappears.
-ARG EXCLUDED_PACKAGES="vita-libdl curl-mbedtls"
+ARG EXCLUDED_PACKAGES="vita-libdl curl-mbedtls sdl2_vitagl"
 
 RUN set -eu; \
     packages=$(vdpm search . | sed -n 's|^[^/ ]*/\([^ ]*\).*|\1|p'); \
