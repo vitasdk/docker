@@ -97,8 +97,16 @@ A non-root user is also what `vita-makepkg` needs -- it ships inside the SDK
 and refuses to run with EUID 0, like the `makepkg` it descends from.
 
 The full variant carries every package of the series and `build-essential`,
-for projects that compile a helper tool of their own during the build. What
-each variant contains is recorded in its labels:
+for projects that compile a helper tool of their own during the build. Where
+two packages conflict, it carries only one. SDL2 is the plain `sdl2`; projects
+that need OpenGL through SDL2 can replace it with the vitaGL build (`yes`
+confirms the replacement, which vdpm otherwise asks about):
+
+```console
+$ yes | vdpm install sdl2_vitagl
+```
+
+What each variant contains is recorded in its labels:
 
 ```console
 $ docker inspect vitasdk/vitasdk:2026.08 --format '{{ json .Config.Labels }}'
