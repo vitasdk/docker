@@ -131,8 +131,13 @@ so a quiet day produces no tags.
 Before anything is published, every built image compiles and links a real
 `.vpk` inside itself, as root and as an arbitrary UID.
 
+To do the same locally, pass the hash of the channel manifest too, so that
+Docker doesn't reuse a cached layer holding an older SDK:
+
 ```console
-$ docker build --target full --build-arg VITASDK_CHANNEL=2026.08 -t vitasdk:probe .
+$ manifest=$(curl -fsSL https://vitasdk.org/channels/2026.08.json | sha256sum | cut -d' ' -f1)
+$ docker build --target full --build-arg VITASDK_CHANNEL=2026.08 \
+    --build-arg CHANNEL_MANIFEST_SHA256="$manifest" -t vitasdk:probe .
 $ tests/smoke.sh vitasdk:probe
 $ tests/test-plan.sh
 ```
